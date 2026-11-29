@@ -4,6 +4,7 @@
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
 ![Node.js](https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)
 ![MongoDB](https://img.shields.io/badge/MongoDB-47A248?style=for-the-badge&logo=mongodb&logoColor=white)
+![Electron](https://img.shields.io/badge/Electron-47848F?style=for-the-badge&logo=electron&logoColor=white)
 
 > 실시간 개인 · 그룹 채팅을 지원하는 웹 메신저 프로젝트
 
@@ -51,6 +52,8 @@
 - 알림 시스템
 - 다양한 UI 테마 지원
 - 드래그 앤 드롭을 이용한 그룹 채팅 순서 변경
+- 반응형 UI
+- Electron 데스크톱 앱 추가
 
 ## 🎯 프로젝트 목표
 
@@ -159,7 +162,7 @@
 
 ### Frontend
 
-React · TypeScript · Zustand · React Router · DnD Kit · Socket.IO Client · React Toastify
+React · TypeScript · Zustand · React Router · DnD Kit · Socket.IO Client · React Toastify · Electron
 
 ![React](https://img.shields.io/badge/React-61DAFB?style=for-the-badge&logo=react&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
@@ -168,6 +171,8 @@ React · TypeScript · Zustand · React Router · DnD Kit · Socket.IO Client ·
 ![DnD Kit](https://img.shields.io/badge/DnD_Kit-7C3AED?style=for-the-badge)
 ![Socket.IO Client](https://img.shields.io/badge/Socket.IO_Client-010101?style=for-the-badge&logo=socketdotio&logoColor=white)
 ![React Toastify](https://img.shields.io/badge/React_Toastify-FF6C37?style=for-the-badge)
+![Electron](https://img.shields.io/badge/Electron-47848F?style=for-the-badge&logo=electron&logoColor=white)
+[![CI](https://github.com/jeongsangtae/float-chat/actions/workflows/ci.yml/badge.svg)](https://github.com/jeongsangtae/float-chat/actions/workflows/ci.yml)
 
 ### Backend
 
@@ -288,7 +293,43 @@ Socket.IO를 이용하여 다음 기능을 실시간으로 동기화
 
 ## 🚀 실행 방법
 
-### FE
+### 1. 프로젝트 클론
+
+```
+git clone https://github.com/jeongsangtae/float-chat.git
+```
+
+### 2. 환경 변수 설정
+
+각 디렉터리의 .env.example 파일을 참고하여 .env 파일을 생성하고 환경 변수를 설정합니다.
+
+Backend (backend/.env)
+
+```
+ACCESS_TOKEN_KEY=your_access_token_secret
+REFRESH_TOKEN_KEY=your_refresh_token_secret
+NODE_ENV=development
+```
+
+Frontend (frontend/.env)
+
+```
+VITE_API_URL=http://localhost:3000
+```
+
+※ MongoDB는 기본적으로 로컬 주소(mongodb://127.0.0.1:27017)에 연결됩니다. MongoDB Atlas를 사용하는 경우 MONGODB_URI에 본인의 연결 URI를 설정해야 합니다.
+
+### 3. 의존성 설치 및 실행
+
+Backend
+
+```bash
+cd backend
+npm install
+npm start
+```
+
+Frontend (Web)
 
 ```bash
 cd frontend
@@ -296,13 +337,15 @@ npm install
 npm run dev
 ```
 
-### BE
+Frontend (Electron)
 
 ```bash
-cd backend
+cd frontend
 npm install
-npm start
+npm run electron:dev
 ```
+
+※ Backend와 Frontend는 별도의 터미널에서 실행합니다. Electron 실행 시에도 Backend는 별도로 실행해야 합니다.
 
 ## 🖥️ Electron 데스크톱 앱
 
@@ -322,6 +365,7 @@ Float Chat을 Windows 데스크톱 앱으로 사용할 수 있습니다.
 - [x] 그룹 채팅방 특정 멤버 강제 퇴장
 - [x] Render + MongoDB Atlas를 이용한 서비스 배포
 - [x] Electron 기반 Desktop App 지원
+- [x] 데스크톱 화면 반응형 개선
 - [ ] 메시지 읽음 표시
 - [ ] 알림 읽음 표시
 - [ ] 이메일 인증
