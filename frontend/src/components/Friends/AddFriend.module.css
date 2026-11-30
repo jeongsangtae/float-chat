@@ -82,3 +82,24 @@
     max-width: 650px;
   }
 }
+
+/* 크기 단계를 조금 더 나눠서 설정 필요 */
+@media (max-width: 800px) {
+  .title {
+    font-size: var(--font-lg);
+  }
+  .description {
+    font-size: var(--font-sm);
+  }
+  .add-friend-search-input {
+    margin-left: 0;
+    padding-right: 0;
+  }
+  .add-friend-search-input::placeholder {
+    font-size: var(--font-xs);
+  }
+  .add-friend-send-button {
+    font-size: var(--font-xs);
+    padding: var(--space-sm);
+  }
+}

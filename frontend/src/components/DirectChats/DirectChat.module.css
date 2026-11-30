@@ -66,3 +66,10 @@
   font-size: var(--font-lg);
   color: #bebebe;
 }
+
+@media (max-width: 800px) {
+  .direct-chat-nickname,
+  .direct-chat-close-icon {
+    display: none;
+  }
+}

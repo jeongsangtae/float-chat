@@ -133,8 +133,15 @@
   cursor: default;
 }
 
-/* @media (max-width: 960px) {
+@media (max-width: 800px) {
   .sub-sidebar {
+    width: 4rem;
+  }
+  .friend {
+    justify-content: center;
+  }
+  .friend-text,
+  .direct-chat-text {
     display: none;
   }
-} */
+}

@@ -355,3 +355,10 @@
   flex-direction: column;
   overflow-y: hidden;
 }
+
+@media (max-width: 800px) {
+  .notification-button,
+  .full-opacity-slider {
+    display: none;
+  }
+}
