@@ -79,6 +79,69 @@
   color: var(--color-text);
 }
 
+.tooltip {
+  position: relative;
+  /* display: inline-flex; */
+
+  /* 테스트 */
+  z-index: var(--z-tooltip);
+}
+
+.tooltip::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  /* bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%); */
+
+  /* 테스트 */
+  top: 50%;
+  left: calc(100% + 8px);
+  transform: translateY(-50%);
+  z-index: var(--z-tooltip);
+
+  background-color: var(--color-btn-secondary);
+  color: var(--color-text);
+  font-size: var(--font-sm3);
+  font-weight: var(--font-weight-bold);
+  line-height: 1;
+  padding: 0.7rem 0.65rem var(--space-sm) 0.65rem;
+  border-radius: var(--radius-xs);
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: var(--transition-opacity-fast);
+}
+
+.tooltip::before {
+  content: "";
+  position: absolute;
+  /* bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%); */
+
+  /* 테스트 */
+  top: 50%;
+  left: 100%;
+  transform: translateY(-50%);
+  border-color: transparent var(--color-btn-secondary) transparent transparent;
+  z-index: var(--z-tooltip);
+
+  border-width: 4px;
+  border-style: solid;
+  /* border-color: var(--color-btn-secondary) transparent transparent transparent; */
+  opacity: 0;
+  transition: var(--transition-opacity-fast);
+}
+
+.tooltip:hover::after,
+.tooltip:hover::before {
+  opacity: 1;
+
+  /* 테스트 */
+  z-index: var(--z-tooltip);
+}
+
 .friend-left {
   display: flex;
   align-items: center;

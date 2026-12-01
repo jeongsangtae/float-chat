@@ -83,8 +83,16 @@
   }
 }
 
-/* 크기 단계를 조금 더 나눠서 설정 필요 */
 @media (max-width: 800px) {
+  .add-friend-search-input::placeholder {
+    font-size: var(--font-base);
+  }
+  .add-friend-send-button {
+    font-size: var(--font-sm);
+  }
+}
+
+@media (max-width: 600px) {
   .title {
     font-size: var(--font-lg);
   }
@@ -94,12 +102,13 @@
   .add-friend-search-input {
     margin-left: 0;
     padding-right: 0;
+    font-size: var(--font-sm3);
   }
   .add-friend-search-input::placeholder {
     font-size: var(--font-xs);
   }
   .add-friend-send-button {
-    font-size: var(--font-xs);
+    font-size: 0.75rem;
     padding: var(--space-sm);
   }
 }

@@ -27,6 +27,8 @@ const DirectChatSidebar = ({ onToggle }: DirectChatSidebarProps) => {
 
   const isElectron = Boolean(window.electronAPI?.isElectron);
 
+  const isNarrowScreen = window.matchMedia("(max-width: 800px)").matches;
+
   return (
     <div
       className={`${classes["sub-sidebar"]} ${
@@ -35,8 +37,9 @@ const DirectChatSidebar = ({ onToggle }: DirectChatSidebarProps) => {
     >
       <div className={classes["sub-sidebar-scroll"]}>
         <div
-          className={`${classes.friend} ${active ? classes.active : ""}`}
+          className={`${classes.friend} ${active ? classes.active : ""} ${isNarrowScreen ? classes.tooltip : ""}`}
           onClick={onToggle}
+          data-tooltip={isNarrowScreen ? "친구" : undefined}
         >
           <div className={classes["friend-left"]}>
             <div className={classes["friend-icon"]}>
