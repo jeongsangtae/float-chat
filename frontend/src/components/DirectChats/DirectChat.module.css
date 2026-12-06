@@ -67,6 +67,30 @@
   color: #bebebe;
 }
 
+.tooltip-text::before {
+  content: "";
+  position: absolute;
+  right: 100%;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 0.25rem 0.2rem 0.25rem 0;
+  border-color: transparent var(--group-chat-btn) transparent transparent;
+}
+
+.tooltip-text {
+  background-color: var(--group-chat-btn);
+  color: var(--color-text);
+  padding: 0.65rem var(--space-sm);
+  border-radius: var(--radius-md);
+  font-size: var(--font-md);
+  white-space: nowrap;
+  z-index: var(--z-tooltip);
+  pointer-events: none;
+}
+
 @media (max-width: 800px) {
   .direct-chat-nickname,
   .direct-chat-close-icon {

@@ -120,7 +120,9 @@ const DirectChatSidebar = ({ onToggle }: DirectChatSidebarProps) => {
           )}
 
           {receiverRequests.length > 0 && (
-            <div className={classes["friend-right"]}>
+            <div
+              className={`${classes["friend-right"]} ${isNarrowScreen ? classes["friend-right-narrow"] : ""}`}
+            >
               <span className={classes["friend-request-count"]}>
                 {receiverRequests.length > 99 ? "99" : receiverRequests.length}
               </span>
