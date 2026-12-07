@@ -59,15 +59,13 @@
 } */
 
 .friend {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;
   padding: var(--space-md);
   cursor: pointer;
   color: var(--color-text-secondary);
-
-  /* 테스트 */
-  position: relative;
 }
 
 .friend:hover {
@@ -131,25 +129,13 @@
   overflow: hidden;
 }
 
-/* 테스트 */
 .friend-right-narrow {
   position: absolute;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  bottom: -0.1rem;
-  right: -0.1rem;
   width: 1.2rem;
   height: 1.2rem;
-  border-radius: var(--radius-full);
   border: 2px solid var(--color-border-strong);
-  background-color: var(--color-badge);
-
-  /* right: -3px;
-  bottom: -3px; */
-
-  /* right: 0;
-  bottom: 0; */
+  right: 0;
+  bottom: 0;
 }
 
 .friend-request-count {

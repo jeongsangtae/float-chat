@@ -11,8 +11,45 @@
   color: var(--color-text);
 }
 
+/* 테스트 */
+.group-chat-invite-icon {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-md);
+  cursor: pointer;
+  color: var(--color-text-secondary);
+}
+
+.group-chat-invite-icon:hover {
+  border-radius: var(--radius-md);
+  background-color: var(--sub-side-btn-hover);
+  color: var(--color-text);
+}
+
 .group-chat-invite-list {
   list-style: none;
   padding: 0;
   margin: 0;
+}
+
+.group-chat-invite-menu-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+@media (max-width: 800px) {
+  .group-chat-invite-section {
+    padding: var(--space-md) 0;
+  }
+
+  .group-chat-invite-header {
+    display: none;
+  }
+
+  .group-chat-invite-list {
+    display: none;
+  }
 }
