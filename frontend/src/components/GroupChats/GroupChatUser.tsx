@@ -13,12 +13,20 @@ const GroupChatUser = ({
 }: GroupChatUserProps) => {
   // 사용자 클릭 시 프로필 툴팁 위치 계산 후 열기
   const openProfileHandler = (event: React.MouseEvent) => {
+    const userProfileHeight = 273;
+    const viewportPadding = 10;
+
     const rect = event.currentTarget.getBoundingClientRect();
+
+    const top = Math.min(
+      rect.top,
+      window.innerHeight - userProfileHeight - viewportPadding
+    );
 
     onToggleUserOverlay(
       _id,
       {
-        top: rect.top,
+        top,
         left: rect.right + 10,
       },
       "users",
@@ -29,12 +37,20 @@ const GroupChatUser = ({
   const openMemberMenuHandler = (event: React.MouseEvent) => {
     event.preventDefault(); // 브라우저 기본 메뉴 방지
 
+    const userProfileHeight = 273;
+    const viewportPadding = 10;
+
     const rect = event.currentTarget.getBoundingClientRect();
+
+    const top = Math.min(
+      rect.top,
+      window.innerHeight - userProfileHeight - viewportPadding
+    );
 
     onToggleUserOverlay(
       _id,
       {
-        top: rect.top,
+        top,
         left: rect.right + 10,
       },
       "users",

@@ -53,17 +53,6 @@ const DirectChats = () => {
     };
   }, []);
 
-  // 그룹 채팅 초대 목록 열기/닫기
-  // const toggleGroupInviteListHandler = (coords: Coords) => {
-  //   if (groupChatInviteOpen) {
-  //     // setActiveUser(null);
-  //     setCoords(null);
-  //     return;
-  //   }
-
-  //   setCoords(coords);
-  // };
-
   // 다이렉트 채팅 목록에 상대방 정보와 온라인 상태 추가
   const filteredDirectChats = useMemo(() => {
     // 온라인 상태인 친구들의 ID 목록 추출
@@ -98,15 +87,17 @@ const DirectChats = () => {
     // 좁은 화면이 아니라면 메뉴를 열거나 닫지 않음
     if (!isNarrowScreen) return;
 
+    const userProfileHeight = 337;
+    const viewportPadding = 10;
+
     const rect = event?.currentTarget.getBoundingClientRect();
 
-    // if (!groupChatInviteOpen) {
-    //   // setCoords(null);
-    //   setGroupChatInviteOpen((prev) => !prev);
-    //   return;
-    // }
+    const top = Math.min(
+      rect.top,
+      window.innerHeight - userProfileHeight - viewportPadding
+    );
 
-    setCoords({ top: rect.top - 50, left: rect.right + 10 });
+    setCoords({ top, left: rect.right + 10 });
     setGroupChatInviteOpen((prev) => !prev);
   };
 

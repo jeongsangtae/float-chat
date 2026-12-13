@@ -118,3 +118,13 @@
 .group-chat-invite-text button:hover {
   background-color: var(--color-success-hover);
 }
+
+@media (max-width: 800px) {
+  .group-chat-invite-item:last-child {
+    margin-bottom: 0;
+  }
+
+  .participant-count {
+    font-size: 0.775rem;
+  }
+}
