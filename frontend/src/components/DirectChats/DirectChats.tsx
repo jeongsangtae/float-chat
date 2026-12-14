@@ -53,6 +53,33 @@ const DirectChats = () => {
     };
   }, []);
 
+  // 그룹 채팅 초대 목록 외부 클릭 시 프로필 닫기
+  useEffect(() => {
+    const outsideClickHandler = (event: MouseEvent) => {
+      const inviteMenuEl = document.getElementById(
+        "group-chat-invite-list-portal"
+      );
+
+      if (!inviteMenuEl) return;
+
+      const target = event.target as HTMLElement;
+
+      // 포털 내부 무시
+      if (inviteMenuEl.contains(target)) return;
+
+      // 그룹 채팅 초대 목록 버튼 내부 무시
+      if (target.closest(".group-chat-invite-trigger")) return;
+
+      setGroupChatInviteOpen(false);
+    };
+
+    document.addEventListener("mousedown", outsideClickHandler);
+
+    return () => {
+      document.removeEventListener("mousedown", outsideClickHandler);
+    };
+  }, []);
+
   // 다이렉트 채팅 목록에 상대방 정보와 온라인 상태 추가
   const filteredDirectChats = useMemo(() => {
     // 온라인 상태인 친구들의 ID 목록 추출
@@ -130,7 +157,7 @@ const DirectChats = () => {
           <div className={classes["group-chat-invite-header"]}>그룹 초대</div>
 
           <div
-            className={classes["group-chat-invite-icon"]}
+            className={`${classes["group-chat-invite-icon"]} group-chat-invite-trigger`}
             onClick={groupChatInviteHandler}
           >
             <MailPlus />

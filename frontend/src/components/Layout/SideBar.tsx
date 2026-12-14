@@ -47,16 +47,6 @@ const SideBar = ({ onLeaveChatRoom }: SideBarProps) => {
     renewTokens();
   }, [isLoggedIn, renewToken, refreshTokenExp]);
 
-  // 사용자 설정 모달 열기
-  const userSettingHandler = (): void => {
-    toggleModal("userSettings", "PATCH", {
-      _id: userInfo?._id,
-      nickname: userInfo?.nickname,
-      avatarColor: userInfo?.avatarColor,
-      avatarImageUrl: userInfo?.avatarImageUrl,
-    });
-  };
-
   // 좁은 화면에서 큰 화면 변경 시 실행
   useEffect(() => {
     // 화면 너비가 960px 이하인지 확인하는 미디어 쿼리 객체 생성
@@ -78,6 +68,42 @@ const SideBar = ({ onLeaveChatRoom }: SideBarProps) => {
     };
   }, []);
 
+  // 사용자 정보 메뉴 외부 클릭 시 프로필 닫기
+  useEffect(() => {
+    const outsideClickHandler = (event: MouseEvent) => {
+      const userInfoMenuEl = document.querySelector(
+        `.${classes["user-info-menu"]}`
+      );
+
+      if (!userInfoMenuEl) return;
+
+      const target = event.target as HTMLElement;
+
+      // 포털 내부 무시
+      if (userInfoMenuEl.contains(target)) return;
+
+      // 사용자 정보 메뉴 내부 무시
+      if (target.closest(".user-info-menu-trigger")) return;
+
+      setUserMenuOpen(false);
+    };
+
+    document.addEventListener("mousedown", outsideClickHandler);
+
+    return () => {
+      document.removeEventListener("mousedown", outsideClickHandler);
+    };
+  }, []);
+
+  // 사용자 설정 모달 열기
+  const userSettingHandler = (): void => {
+    toggleModal("userSettings", "PATCH", {
+      _id: userInfo?._id,
+      nickname: userInfo?.nickname,
+      avatarColor: userInfo?.avatarColor,
+      avatarImageUrl: userInfo?.avatarImageUrl,
+    });
+  };
   // 로그아웃 처리
   const logoutHandler = async (): Promise<void> => {
     await logout();
@@ -159,7 +185,7 @@ const SideBar = ({ onLeaveChatRoom }: SideBarProps) => {
 
       {/* 로그인한 사용자 정보 */}
       {isLoggedIn && (
-        <div className={classes["user-info"]}>
+        <div className={`${classes["user-info"]} user-info-menu-trigger`}>
           <div className={classes["user-info-left"]}>
             <button
               className={classes["user-info-avatar-button"]}
