@@ -304,7 +304,6 @@
     flex-direction: column;
     width: 12.5rem;
     height: 9rem;
-    /* height: 8.75rem; */
     left: 0.5rem;
     bottom: 4.5rem;
     background-color: var(--bg-user-info);

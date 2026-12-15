@@ -175,7 +175,6 @@
     justify-content: center;
   }
   .friend-text,
-  /* .friend-right, */
   .direct-chat-text {
     display: none;
   }

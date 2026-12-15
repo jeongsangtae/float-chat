@@ -132,10 +132,16 @@ const DirectChat = ({
       )}
 
       <button
-        className={classes["direct-chat-close"]}
+        // className={classes["direct-chat-close"]}
+        className={`${classes["direct-chat-close"]} ${
+          isNarrowScreen ? classes["direct-chat-close-narrow"] : ""
+        }`}
         onClick={closeDirectChatHandler}
       >
-        <IoClose className={classes["direct-chat-close-icon"]} />
+        <IoClose
+          className={classes["direct-chat-close-icon"]}
+          // className={`${classes["direct-chat-close-icon"]} ${isNarrowScreen ? classes["direct-chat-close-icon-narrow"] : ""}`}
+        />
       </button>
     </div>
   );

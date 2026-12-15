@@ -7,6 +7,9 @@
   transition: background-color 0.2s;
   cursor: pointer;
   margin-bottom: 0.1rem;
+
+  /* 테스트 */
+  position: relative;
 }
 
 .direct-chat-wrapper:hover {
@@ -62,9 +65,39 @@
   transition: opacity 0.2s;
 }
 
+.direct-chat-close-narrow {
+  position: absolute;
+  border-radius: var(--radius-full);
+  background-color: var(--color-badge);
+
+  /* 테스트 */
+  top: 7px;
+  right: 2px;
+
+  width: 0.85rem;
+  height: 0.85rem;
+
+  /* width: 0.9rem;
+  height: 0.9rem; */
+  padding: 0;
+  color: #fff;
+  opacity: 0;
+
+  border: 1px solid var(--color-border-strong);
+}
+
+/* .direct-chat-close-narrow:hover {
+  background-color: var(--color-badge);
+  opacity: 1;
+} */
+
 .direct-chat-close-icon {
   font-size: var(--font-lg);
   color: #bebebe;
+}
+
+.direct-chat-close-narrow .direct-chat-close-icon {
+  color: #fff;
 }
 
 .tooltip-text::before {
@@ -92,8 +125,10 @@
 }
 
 @media (max-width: 800px) {
-  .direct-chat-nickname,
-  .direct-chat-close-icon {
+  .direct-chat-nickname {
     display: none;
   }
+  /* .direct-chat-close-icon {
+
+  } */
 }
