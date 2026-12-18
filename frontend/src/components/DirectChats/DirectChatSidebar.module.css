@@ -171,9 +171,11 @@
   .sub-sidebar {
     width: 4rem;
   }
+
   .friend {
     justify-content: center;
   }
+
   .friend-text,
   .direct-chat-text {
     display: none;

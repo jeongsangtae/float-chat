@@ -160,6 +160,9 @@ const DirectChats = () => {
             className={`${classes["group-chat-invite-icon"]} group-chat-invite-trigger`}
             onClick={groupChatInviteHandler}
           >
+            <span className={classes["group-chat-invite-count"]}>
+              {groupChatInvites.length > 99 ? "99" : groupChatInvites.length}
+            </span>
             <MailPlus />
           </div>
 

@@ -69,6 +69,32 @@
     color: var(--color-text);
   }
 
+  .group-chat-invite-count {
+    /*
+    transform: translate(-50%, -50%);; */
+  }
+
+  .group-chat-invite-count {
+    position: absolute;
+    /* top: 2px;
+    right: 1px; */
+    top: 0;
+    right: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.2rem;
+    height: 1.2rem;
+    border-radius: var(--radius-full);
+    border: 2px solid var(--color-border-strong);
+    background-color: var(--color-badge);
+    font-size: var(--font-xs);
+    font-weight: var(--font-weight-bold);
+    color: var(--color-text);
+    text-align: center;
+    box-sizing: border-box;
+  }
+
   .group-chat-invite-list {
     display: none;
   }
