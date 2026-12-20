@@ -1,5 +1,6 @@
 .group-chat-invite-section {
   margin-top: var(--space-lg);
+  margin-top: var(--space-md);
   padding: var(--space-md) var(--space-xs);
   border-top: 1px solid var(--color-border);
 }
@@ -70,14 +71,7 @@
   }
 
   .group-chat-invite-count {
-    /*
-    transform: translate(-50%, -50%);; */
-  }
-
-  .group-chat-invite-count {
     position: absolute;
-    /* top: 2px;
-    right: 1px; */
     top: 0;
     right: 0;
     display: flex;
