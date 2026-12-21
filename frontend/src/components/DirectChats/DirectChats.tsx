@@ -3,6 +3,8 @@ import { createPortal } from "react-dom";
 
 import { Coords } from "../../types";
 
+import useOutsideClick from "../Friends/hooks/useOutsideClick";
+
 import DirectChat from "./DirectChat";
 import useAuthStore from "../../store/authStore";
 import useGroupChatStore from "../../store/groupChatStore";
@@ -54,31 +56,37 @@ const DirectChats = () => {
   }, []);
 
   // 그룹 채팅 초대 목록 외부 클릭 시 프로필 닫기
-  useEffect(() => {
-    const outsideClickHandler = (event: MouseEvent) => {
-      const inviteMenuEl = document.getElementById(
-        "group-chat-invite-list-portal"
-      );
+  // useEffect(() => {
+  //   const outsideClickHandler = (event: MouseEvent) => {
+  //     const inviteMenuEl = document.getElementById(
+  //       "group-chat-invite-list-portal"
+  //     );
 
-      if (!inviteMenuEl) return;
+  //     if (!inviteMenuEl) return;
 
-      const target = event.target as HTMLElement;
+  //     const target = event.target as HTMLElement;
 
-      // 포털 내부 무시
-      if (inviteMenuEl.contains(target)) return;
+  //     // 포털 내부 무시
+  //     if (inviteMenuEl.contains(target)) return;
 
-      // 그룹 채팅 초대 목록 버튼 내부 무시
-      if (target.closest(".group-chat-invite-trigger")) return;
+  //     // 그룹 채팅 초대 목록 버튼 내부 무시
+  //     if (target.closest(".group-chat-invite-trigger")) return;
 
-      setGroupChatInviteOpen(false);
-    };
+  //     setGroupChatInviteOpen(false);
+  //   };
 
-    document.addEventListener("mousedown", outsideClickHandler);
+  //   document.addEventListener("mousedown", outsideClickHandler);
 
-    return () => {
-      document.removeEventListener("mousedown", outsideClickHandler);
-    };
-  }, []);
+  //   return () => {
+  //     document.removeEventListener("mousedown", outsideClickHandler);
+  //   };
+  // }, []);
+
+  useOutsideClick({
+    onOutsideClick: () => setGroupChatInviteOpen(false),
+    insideId: "group-chat-invite-list-portal",
+    ignoreSelector: ".group-chat-invite-trigger",
+  });
 
   // 다이렉트 채팅 목록에 상대방 정보와 온라인 상태 추가
   const filteredDirectChats = useMemo(() => {
