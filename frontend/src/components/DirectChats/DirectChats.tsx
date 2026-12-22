@@ -84,8 +84,8 @@ const DirectChats = () => {
 
   useOutsideClick({
     onOutsideClick: () => setGroupChatInviteOpen(false),
-    insideId: "group-chat-invite-list-portal",
-    ignoreSelector: ".group-chat-invite-trigger",
+    contentId: "group-chat-invite-list-portal",
+    excludeSelector: ".group-chat-invite-trigger",
   });
 
   // 다이렉트 채팅 목록에 상대방 정보와 온라인 상태 추가

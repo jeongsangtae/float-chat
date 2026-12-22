@@ -4,6 +4,8 @@ import { BsFillChatSquareFill } from "react-icons/bs";
 import { LuLogOut } from "react-icons/lu";
 import { IoMdAddCircle, IoMdSettings } from "react-icons/io";
 
+import useOutsideClick from "../Friends/hooks/useOutsideClick";
+
 import useAuthStore from "../../store/authStore";
 import useModalStore from "../../store/modalStore";
 import useSocketStore from "../../store/socketStore";
@@ -69,31 +71,37 @@ const SideBar = ({ onLeaveChatRoom }: SideBarProps) => {
   }, []);
 
   // 사용자 정보 메뉴 외부 클릭 시 프로필 닫기
-  useEffect(() => {
-    const outsideClickHandler = (event: MouseEvent) => {
-      const userInfoMenuEl = document.querySelector(
-        `.${classes["user-info-menu"]}`
-      );
+  // useEffect(() => {
+  //   const outsideClickHandler = (event: MouseEvent) => {
+  //     const userInfoMenuEl = document.querySelector(
+  //       `.${classes["user-info-menu"]}`
+  //     );
 
-      if (!userInfoMenuEl) return;
+  //     if (!userInfoMenuEl) return;
 
-      const target = event.target as HTMLElement;
+  //     const target = event.target as HTMLElement;
 
-      // 포털 내부 무시
-      if (userInfoMenuEl.contains(target)) return;
+  //     // 포털 내부 무시
+  //     if (userInfoMenuEl.contains(target)) return;
 
-      // 사용자 정보 메뉴 내부 무시
-      if (target.closest(".user-info-menu-trigger")) return;
+  //     // 사용자 정보 메뉴 내부 무시
+  //     if (target.closest(".user-info-menu-trigger")) return;
 
-      setUserMenuOpen(false);
-    };
+  //     setUserMenuOpen(false);
+  //   };
 
-    document.addEventListener("mousedown", outsideClickHandler);
+  //   document.addEventListener("mousedown", outsideClickHandler);
 
-    return () => {
-      document.removeEventListener("mousedown", outsideClickHandler);
-    };
-  }, []);
+  //   return () => {
+  //     document.removeEventListener("mousedown", outsideClickHandler);
+  //   };
+  // }, []);
+
+  useOutsideClick({
+    onOutsideClick: () => setUserMenuOpen(false),
+    contentSelector: `.${classes["user-info-menu"]}`,
+    excludeSelector: ".user-info-menu-trigger",
+  });
 
   // 사용자 설정 모달 열기
   const userSettingHandler = (): void => {

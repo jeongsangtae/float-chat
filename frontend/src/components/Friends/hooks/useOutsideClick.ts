@@ -2,84 +2,66 @@ import { useEffect, useRef } from "react";
 
 interface UseOutsideClickProps {
   onOutsideClick: () => void;
-  // eventType?: "mousedown" | "click";
 
-  insideId?: string;
-  insideSelector?: string;
-  insideRef?: React.RefObject<HTMLElement | null>;
+  contentId?: string;
+  contentSelector?: string;
+  contentRef?: React.RefObject<HTMLElement | null>;
 
-  ignoreSelector?: string;
-  ignoreRef?: React.RefObject<HTMLElement | null>;
-
-  // isActive?: boolean;
-  // onContextMenu?: (event: MouseEvent) => void;
+  excludeSelector?: string;
+  excludeRef?: React.RefObject<HTMLElement | null>;
 }
 
 const useOutsideClick = ({
   onOutsideClick,
-  // eventType = "mousedown",
 
-  insideId,
-  insideSelector,
-  insideRef,
+  contentId,
+  contentSelector,
+  contentRef,
 
-  ignoreSelector,
-  ignoreRef,
-
-  // isActive = true,
-  // onContextMenu,
+  excludeSelector,
+  excludeRef,
 }: UseOutsideClickProps) => {
   // 최신 콜백을 보관하여 이벤트 리스너가 오래된 콜백을 참조하지 않도록 처리
   const callbackRef = useRef(onOutsideClick);
-  // const contextMenuCallbackRef = useRef(onContextMenu);
 
   callbackRef.current = onOutsideClick;
-  // contextMenuCallbackRef.current = onContextMenu;
 
   useEffect(() => {
-    // if (!isActive) return;
-
     const outsideClickHandler = (event: MouseEvent) => {
       const target = event.target;
 
       if (!(target instanceof Element)) return;
 
-      const insideEl =
-        insideRef?.current ??
-        (insideId
-          ? document.getElementById(insideId)
-          : insideSelector
-            ? document.querySelector(insideSelector)
+      const contentEl =
+        contentRef?.current ??
+        (contentId
+          ? document.getElementById(contentId)
+          : contentSelector
+            ? document.querySelector(contentSelector)
             : null);
 
-      const ignoreEl =
-        ignoreRef?.current ??
-        (ignoreSelector ? document.querySelector(ignoreSelector) : null);
+      // 내부 콘텐츠가 없으면 처리 중단
+      if (!contentEl) return;
 
       // 내부 요소 클릭 무시
-      if (insideEl?.contains(target)) return;
+      if (contentEl?.contains(target)) return;
 
-      // 제외 요소 클릭 무시
-      if (ignoreEl?.contains(target)) return;
+      // 제외 대상 Ref 내부 클릭 무시
+      if (excludeRef?.current?.contains(target)) return;
 
+      // 제외 대상 Selector 내부 클릭 무시
+      if (excludeSelector && target.closest(excludeSelector)) return;
+
+      // 외부 클릭 처리
       callbackRef.current();
     };
 
-    // const contextMenuHandler = (event: MouseEvent) => {
-    //   contextMenuCallbackRef.current?.(event);
-    // };
-
     document.addEventListener("mousedown", outsideClickHandler);
-
-    // if (onContextMenu) {
-    //   document.addEventListener("contextmenu", contextMenuHandler);
-    // }
 
     return () => {
       document.removeEventListener("mousedown", outsideClickHandler);
-      // document.removeEventListener("contextmenu", contextMenuHandler);
     };
-  }, [insideId, insideSelector, insideRef, ignoreSelector, ignoreRef]);
+  }, [contentId, contentSelector, contentRef, excludeSelector, excludeRef]);
 };
 
 export default useOutsideClick;

@@ -4,6 +4,8 @@ import { FaBell, FaTrash } from "react-icons/fa";
 import { FiMinus, FiSquare, FiX } from "react-icons/fi";
 import { ToastContainer } from "react-toastify";
 
+import useOutsideClick from "../Friends/hooks/useOutsideClick";
+
 import Notification from "../UI/Notification";
 import SideBar from "./SideBar";
 
@@ -87,24 +89,30 @@ const Layout = ({ children, onLeaveChatRoom }: LayoutProps) => {
   }, [theme]);
 
   // 알림 드롭다운 외부 클릭 시 닫기
-  useEffect(() => {
-    const outsideClickHandler = (event: MouseEvent): void => {
-      // 드롭다운과 알림 버튼 외부를 클릭하면 닫기
-      if (
-        dropdownRef.current &&
-        !dropdownRef.current.contains(event.target as Node) &&
-        !buttonRef.current?.contains(event.target as Node)
-      ) {
-        setToggleNotification(false);
-      }
-    };
+  // useEffect(() => {
+  //   const outsideClickHandler = (event: MouseEvent): void => {
+  //     // 드롭다운과 알림 버튼 외부를 클릭하면 닫기
+  //     if (
+  //       dropdownRef.current &&
+  //       !dropdownRef.current.contains(event.target as Node) &&
+  //       !buttonRef.current?.contains(event.target as Node)
+  //     ) {
+  //       setToggleNotification(false);
+  //     }
+  //   };
 
-    document.addEventListener("mousedown", outsideClickHandler);
+  //   document.addEventListener("mousedown", outsideClickHandler);
 
-    return () => {
-      document.removeEventListener("mousedown", outsideClickHandler);
-    };
-  }, []);
+  //   return () => {
+  //     document.removeEventListener("mousedown", outsideClickHandler);
+  //   };
+  // }, []);
+
+  useOutsideClick({
+    onOutsideClick: () => setToggleNotification(false),
+    contentRef: dropdownRef,
+    excludeRef: buttonRef,
+  });
 
   // 테마 변경
   const themeUpdateHandler = (theme: string) => {
@@ -214,7 +222,10 @@ const Layout = ({ children, onLeaveChatRoom }: LayoutProps) => {
 
       {/* 알림 목록 */}
       {toggleNotification && (
-        <div ref={dropdownRef} className={classes["notification-dropdown"]}>
+        <div
+          ref={dropdownRef}
+          className={classes["notification-dropdown"]}
+        >
           <div className={classes["notification-header"]}>
             <span className={classes["notification-title"]}>알림</span>
             {notificationHistory.length > 0 && (
@@ -236,7 +247,10 @@ const Layout = ({ children, onLeaveChatRoom }: LayoutProps) => {
               </div>
             ) : (
               notificationHistory.map((notif) => (
-                <div key={notif.id} className={classes["notification-item"]}>
+                <div
+                  key={notif.id}
+                  className={classes["notification-item"]}
+                >
                   <Avatar
                     nickname={notif.senderNickname}
                     avatarColor={notif.avatarColor}
