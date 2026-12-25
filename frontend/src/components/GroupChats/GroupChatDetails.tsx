@@ -184,34 +184,6 @@ const GroupChatDetails = () => {
   }, [roomId, navigate]);
 
   // 사용자 프로필 외부 클릭 시 프로필 닫기
-  // useEffect(() => {
-  //   const outsideClickHandler = (event: MouseEvent) => {
-  //     const userProfileEl = document.getElementById(
-  //       "user-profile-tooltip-portal"
-  //     );
-
-  //     if (!userProfileEl) return;
-
-  //     const target = event.target as HTMLElement;
-
-  //     // 포털 내부 무시
-  //     if (userProfileEl.contains(target)) return;
-
-  //     // 사용자 버튼 내부 무시
-  //     if (target.closest(".user-profile-trigger")) return;
-
-  //     setActiveUser(null);
-  //     setCoords(null);
-  //     setOrigin(null);
-  //   };
-
-  //   document.addEventListener("mousedown", outsideClickHandler);
-
-  //   return () => {
-  //     document.removeEventListener("mousedown", outsideClickHandler);
-  //   };
-  // }, [activeUser]);
-
   useOutsideClick({
     onOutsideClick: () => {
       setActiveUser(null);

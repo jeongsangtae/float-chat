@@ -71,32 +71,6 @@ const SideBar = ({ onLeaveChatRoom }: SideBarProps) => {
   }, []);
 
   // 사용자 정보 메뉴 외부 클릭 시 프로필 닫기
-  // useEffect(() => {
-  //   const outsideClickHandler = (event: MouseEvent) => {
-  //     const userInfoMenuEl = document.querySelector(
-  //       `.${classes["user-info-menu"]}`
-  //     );
-
-  //     if (!userInfoMenuEl) return;
-
-  //     const target = event.target as HTMLElement;
-
-  //     // 포털 내부 무시
-  //     if (userInfoMenuEl.contains(target)) return;
-
-  //     // 사용자 정보 메뉴 내부 무시
-  //     if (target.closest(".user-info-menu-trigger")) return;
-
-  //     setUserMenuOpen(false);
-  //   };
-
-  //   document.addEventListener("mousedown", outsideClickHandler);
-
-  //   return () => {
-  //     document.removeEventListener("mousedown", outsideClickHandler);
-  //   };
-  // }, []);
-
   useOutsideClick({
     onOutsideClick: () => setUserMenuOpen(false),
     contentSelector: `.${classes["user-info-menu"]}`,

@@ -65,23 +65,3 @@ const useOutsideClick = ({
 };
 
 export default useOutsideClick;
-
-// const useOutsideClick = ({
-//   onOutsideClick,
-//   isActive = true,
-// }: UseOutsideClickProps) => {
-//   useEffect(() => {
-//     if (!isActive) return;
-
-//     const outsideClickHandler = (event: MouseEvent) => {
-//       // 외부 클릭 감지 로직
-//       onOutsideClick();
-//     };
-
-//     document.addEventListener("mousedown", outsideClickHandler);
-
-//     return () => {
-//       document.removeEventListener("mousedown", outsideClickHandler);
-//     };
-//   }, [onOutsideClick, isActive]);
-// };

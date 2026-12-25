@@ -139,6 +139,7 @@ const GroupChatPanel = ({
   useEffect(() => {
     if (announcementRef.current) {
       const announcementDiv = announcementRef.current;
+
       setAnnouncementOverflow(
         announcementDiv.scrollHeight > announcementDiv.clientHeight
       );

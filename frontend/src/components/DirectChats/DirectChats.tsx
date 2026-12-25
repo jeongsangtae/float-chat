@@ -15,6 +15,7 @@ import GroupChatInviteList from "../GroupChats/GroupChatInviteList";
 import { MailPlus } from "lucide-react";
 
 import classes from "./DirectChats.module.css";
+import useViewportPosition from "../Friends/hooks/useViewportPosition";
 
 const DirectChats = () => {
   const { isLoggedIn, userInfo } = useAuthStore();
@@ -56,32 +57,6 @@ const DirectChats = () => {
   }, []);
 
   // 그룹 채팅 초대 목록 외부 클릭 시 프로필 닫기
-  // useEffect(() => {
-  //   const outsideClickHandler = (event: MouseEvent) => {
-  //     const inviteMenuEl = document.getElementById(
-  //       "group-chat-invite-list-portal"
-  //     );
-
-  //     if (!inviteMenuEl) return;
-
-  //     const target = event.target as HTMLElement;
-
-  //     // 포털 내부 무시
-  //     if (inviteMenuEl.contains(target)) return;
-
-  //     // 그룹 채팅 초대 목록 버튼 내부 무시
-  //     if (target.closest(".group-chat-invite-trigger")) return;
-
-  //     setGroupChatInviteOpen(false);
-  //   };
-
-  //   document.addEventListener("mousedown", outsideClickHandler);
-
-  //   return () => {
-  //     document.removeEventListener("mousedown", outsideClickHandler);
-  //   };
-  // }, []);
-
   useOutsideClick({
     onOutsideClick: () => setGroupChatInviteOpen(false),
     contentId: "group-chat-invite-list-portal",
@@ -122,15 +97,19 @@ const DirectChats = () => {
     // 좁은 화면이 아니라면 메뉴를 열거나 닫지 않음
     if (!isNarrowScreen) return;
 
-    const userProfileHeight = 337;
-    const viewportPadding = 10;
+    const { top, rect } = useViewportPosition(event.currentTarget, {
+      height: 337,
+    });
 
-    const rect = event?.currentTarget.getBoundingClientRect();
+    // const userProfileHeight = 337;
+    // const viewportPadding = 10;
 
-    const top = Math.min(
-      rect.top,
-      window.innerHeight - userProfileHeight - viewportPadding
-    );
+    // const rect = event.currentTarget.getBoundingClientRect();
+
+    // const top = Math.min(
+    //   rect.top,
+    //   window.innerHeight - userProfileHeight - viewportPadding
+    // );
 
     setCoords({ top, left: rect.right + 10 });
     setGroupChatInviteOpen((prev) => !prev);

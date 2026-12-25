@@ -89,25 +89,6 @@ const Layout = ({ children, onLeaveChatRoom }: LayoutProps) => {
   }, [theme]);
 
   // 알림 드롭다운 외부 클릭 시 닫기
-  // useEffect(() => {
-  //   const outsideClickHandler = (event: MouseEvent): void => {
-  //     // 드롭다운과 알림 버튼 외부를 클릭하면 닫기
-  //     if (
-  //       dropdownRef.current &&
-  //       !dropdownRef.current.contains(event.target as Node) &&
-  //       !buttonRef.current?.contains(event.target as Node)
-  //     ) {
-  //       setToggleNotification(false);
-  //     }
-  //   };
-
-  //   document.addEventListener("mousedown", outsideClickHandler);
-
-  //   return () => {
-  //     document.removeEventListener("mousedown", outsideClickHandler);
-  //   };
-  // }, []);
-
   useOutsideClick({
     onOutsideClick: () => setToggleNotification(false),
     contentRef: dropdownRef,
